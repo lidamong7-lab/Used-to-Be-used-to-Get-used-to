@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Mastery: Used to, Be used to & Get used to</title>
+    <!-- Google Fonts for friendly, clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #06b6d4;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --error: #ef4444;
+            --error-light: #fef2f2;
+            --accent: #f59e0b;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 10px; }
+            .container { padding: 20px; min-height: calc(100vh - 20px); }
+        }
+
+        /* Screen state toggles */
+        .screen { display: none; }
+        .screen.active { display: flex; flex-direction: column; flex-grow: 1; }
+
+        /* Typography & Headings */
+        h1 { font-size: 2rem; font-weight: 700; color: var(--primary); text-align: center; margin-bottom: 8px; }
+        h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        h3 { font-size: 1.2rem; font-weight: 600; margin-top: 15px; margin-bottom: 10px; color: var(--primary); }
+        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
+
+        /* Buttons */
+        .btn {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: #f1f5f9; color: var(--text-main); border: 1px solid #e2e8f0; }
+        .btn-secondary:hover { background-color: #e2e8f0; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Welcome Screen */
+        #welcome-screen { text-align: center; justify-content: center; align-items: center; }
+        .logo-graphic { font-size: 4rem; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .menu-options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 500px; margin-top: 20px; }
+        @media (max-width: 480px) { .menu-options { grid-template-columns: 1fr; } }
+        .menu-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .menu-card:hover { border-color: var(--primary); background-color: #f5f3ff; transform: translateY(-2px); }
+        .menu-card .icon { font-size: 2.5rem; }
+        .menu-card h3 { margin: 0; color: var(--text-main); }
+        .menu-card p { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* Slide-deck Lesson Setup */
+        .slide-container { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; margin-bottom: 30px; }
+        .slide { display: none; background: #f8fafc; border-radius: var(--radius-md); padding: 25px; border-left: 5px solid var(--primary); }
+        .slide.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-nav { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .slide-indicator { color: var(--text-muted); font-weight: 500; }
+        
+        /* Grammar helper boxes */
+        .rule-box { background: white; padding: 15px; border-radius: var(--radius-sm); margin: 15px 0; border: 1px dashed #cbd5e1; font-weight: 600; color: var(--primary); }
+        .example-list { list-style: none; margin: 15px 0; }
+        .example-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .example-list li::before { content: "•"; color: var(--secondary); font-size: 1.5rem; position: absolute; left: 0; top: -4px; }
+        .example-list li strong { color: var(--primary); }
+
+        /* Practice Area Workspace */
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; }
+        .quiz-type-badge { background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .question-container { flex-grow: 1; margin-bottom: 25px; }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+        
+        /* Interactive Choice Blocks */
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            background: white;
+            text-align: left;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .option-item:hover:not(:disabled) { border-color: var(--primary); background-color: #fafafa; }
+        .option-item.correct { background-color: var(--success-light) !important; border-color: var(--success) !important; color: #065f46; font-weight: 600; }
+        .option-item.wrong { background-color: var(--error-light) !important; border-color: var(--error) !important; color: #991b1b; }
+        
+        /* Instant Feedback Explainer */
+        .feedback-box {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: var(--radius-md);
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+            font-size: 0.95rem;
+        }
+        .feedback-box.correct { display: block; background-color: var(--success-light); border-left: 4px solid var(--success); color: #065f46; }
+        .feedback-box.wrong { display: block; background-color: var(--error-light); border-left: 4px solid var(--error); color: #991b1b; }
+        .feedback-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+        /* Live Progress Question Grid */
+        .progress-map { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+        .map-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+        .map-dot:hover { border-color: var(--primary); color: var(--primary); }
+        .map-dot.current { border-color: var(--primary); background-color: #e0e7ff; color: var(--primary); box-shadow: 0 0 0 2px #c7d2fe; }
+        .map-dot.answered-correct { background-color: var(--success); border-color: var(--success); color: white; }
+        .map-dot.answered-wrong { background-color: var(--error); border-color: var(--error); color: white; }
+
+        /* Score Summary Layout */
+        #score-screen { text-align: center; justify-content: center; align-items: center; }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            border: 5px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+        .score-circle span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+        .score-comment { font-size: 1.25rem; font-weight: 600; margin-bottom: 30px; }
+        
+        .header-action { position: absolute; top: 20px; left: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Back to Main Menu Button (Hidden on Home) -->
+        <div class="header-action">
+            <button id="home-nav-btn" class="btn btn-secondary" style="display:none; padding: 6px 12px; font-size: 0.85rem;" onclick="showScreen('welcome-screen')">🏠 Menu</button>
+        </div>
+
+        <!-- 1. WELCOMING HOME SCREEN -->
+        <div id="welcome-screen" class="screen active">
+            <div class="logo-graphic">💡</div>
+            <h1>Grammar Masterclass</h1>
+            <p class="subtitle">Used to • Be used to • Get used to</p>
+            
+            <div class="menu-options">
+                <div class="menu-card" onclick="startLessons()">
+                    <span class="icon">📖</span>
+                    <h3>Study Material</h3>
+                    <p>Learn the interactive slide deck and master rules with clear examples.</p>
+                </div>
+                <div class="menu-card" onclick="startPractice()">
+                    <span class="icon">✏️</span>
+                    <h3>Interactive Practice</h3>
+                    <p>Challenge yourself with 40 direct questions and instant structural breakdowns.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. INTERACTIVE SLIDE DECK SCREEN -->
+        <div id="lesson-screen" class="screen">
+            <h2>📖 Interactive Study Guide</h2>
+            
+            <div class="slide-container">
+                <!-- Slide 1 -->
+                <div class="slide active">
+                    <h3>Overview: The Core Differences</h3>
+                    <p>These three structures look extremely similar, but they carry completely different temporal weights and grammatical rules. Master them by analyzing two things: <strong>Time</strong> and <strong>what follows them</strong>.</p>
+                    <div class="rule-box">
+                        1. Used to + Verb = Past Habit / State<br>
+                        2. Be used to + Noun/-ing = Familiarity (Accustomed to)<br>
+                        3. Get used to + Noun/-ing = The process of changing
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide">
+                    <h3>1. Used to + Verb (Past Habits & States)</h3>
+                    <p>Use this to talk about historical routines or realities that are **no longer true** in the present day.</p>
+                    <div class="rule-box">Structural Formula: Subject + used to + Base Form of Verb</div>
+                    <ul class="example-list">
+                        <li>I <strong>used to smoke</strong>, but I quit five years ago.</li>
+                        <li>She <strong>used to have</strong> long hair, but now it’s short.</li>
+                        <li><em>Negative (Drop the 'd'):</em> We <strong>didn't use to like</strong> spicy food.</li>
+                        <li><em>Question (Drop the 'd'):</em> <strong>Did you use to play</strong> piano?</li>
+                    </ul>
+                </div>
+                <!-- Slide 3 -->
+                <div class="slide">
+                    <h3>2. Be used to + Noun / -ing (Familiarity)</h3>
+                    <p>Use this when something is completely normal, expected, or comfortable for you because you have encountered it many times before.</p>
+                    <div class="rule-box">Structural Formula: Subject + [am/is/are/was/were] + used to + Noun / Gerund (-ing)</div>
+                    <ul class="example-list">
+                        <li>I <strong>am used to the noise</strong> in this city; it doesn't bother me.</li>
+                        <li>She <strong>is used to waking up</strong> early for her 6 AM shifts.</li>
+                        <li>They <strong>weren't used to the cold</strong> weather when they first arrived.</li>
+                    </ul>
+                </div>
+                <!-- Slide 4 -->
+                <div class="slide">
+                    <h3>3. Get used to + Noun / -ing (The Process of Change)</h3>
+                    <p>Use this to track the explicit **transition timeline** of something moving from strange/new to normalized and routine.</p>
+                    <div class="rule-box">Structural Formula: Subject + [get/gets/got/is getting] + used to + Noun / Gerund (-ing)</div>
+                    <ul class="example-list">
+                        <li>Don't worry, you will <strong>get used to the new software</strong> soon.</li>
+                        <li>It took six months, but I finally <strong>got used to driving</strong> on the left.</li>
+                        <li>He is still <strong>getting used to living</strong> alone.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide-nav">
+                <button id="prev-slide" class="btn btn-secondary" onclick="moveSlide(-1)">Back</button>
+                <span class="slide-indicator" id="slide-num">Slide 1 of 4</span>
+                <button id="next-slide" class="btn btn-primary" onclick="moveSlide(1)">Next</button>
+            </div>
+        </div>
+
+        <!-- 3. INTERACTIVE QUIZ WORKSPACE -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <span class="quiz-type-badge" id="q-badge">MCQ</span>
+                <span class="slide-indicator" id="q-counter">Question 1 of 40</span>
+            </div>
+
+            <div class="question-container">
+                <div class="question-text" id="question-text">Loading question text...</div>
+                <div class="options-list" id="options-box">
+                    <!-- Dynamic Generation -->
+                </div>
+                
+                <!-- Instant Explainer Feedback Box -->
+                <div id="feedback-panel" class="feedback-box">
+                    <div class="feedback-title" id="feedback-title"></div>
+                    <div id="feedback-desc"></div>
+                </div>
+            </div>
+
+            <div class="slide-nav">
+                <button id="prev-q" class="btn btn-secondary" onclick="moveQuestion(-1)">Back</button>
+                <button id="next-q" class="btn btn-primary" onclick="moveQuestion(1)">Next</button>
+            </div>
+
+            <!-- Question Progress Grid Map -->
+            <div class="progress-map" id="prog-map">
+                <!-- Map dots populated by script -->
+            </div>
+        </div>
+
+        <!-- 4. FINAL SCORE SCREEN SUMMARY -->
+        <div id="score-screen" class="screen">
+            <div class="logo-graphic">🎉</div>
+            <h2>Practice Run Complete!</h2>
+            <p class="subtitle">Here is your structural performance report card.</p>
+            
+            <div class="score-circle" id="score-val">0<span>/ 40</span></div>
+            <div class="score-comment" id="score-comment">Good effort! Keep practicing!</div>
+
+            <div style="display:flex; gap:15px;">
+                <button class="btn btn-secondary" onclick="showScreen('welcome-screen')">Back to Menu</button>
+                <button class="btn btn-primary" onclick="restartQuiz()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Bank of All Exercises Requested
+        const questions = [
+            // 20 MCQs
+            { type: "MCQ", q: "When I was a child, I __________ go to the beach every summer.", options: ["am used to", "used to", "got used to"], answer: 1, why: "'Used to + Base Verb' indicates an explicit past habit that no longer occurs." },
+            { type: "MCQ", q: "I live in London now, so I __________ the rain.", options: ["used to", "am used to", "get used to"], answer: 1, why: "'Am used to' indicates structural present state familiarity with the noun phrase 'the rain'." },
+            { type: "MCQ", q: "It was hard at first, but I am slowly __________ driving on the left.", options: ["getting used to", "used to", "use to"], answer: 0, why: "'Am slowly getting used to' maps the ongoing transitional process of adjustment, paired with a Gerund (-ing)." },
+            { type: "MCQ", q: "Did you __________ have a pet dog when you were little?", options: ["used to", "use to", "get used to"], answer: 1, why: "In interrogative past tense frames using 'Did', the structural modifier drops its terminal 'd' transforming into 'use to'." },
+            { type: "MCQ", q: "She __________ eating spicy food because she grew up in Thailand.", options: ["used to", "is used to", "gets used to"], answer: 1, why: "'Is used to' describes long-standing established familiarity with an ongoing state, pairing with terminal gerunds." },
+            { type: "MCQ", q: "I didn't __________ like broccoli, but I love it now.", options: ["use to", "used to", "am used to"], answer: 0, why: "The negative operator 'didn't' forces the bare infinitive structure 'use to' without the explicit 'd'." },
+            { type: "MCQ", q: "Working night shifts is exhausting, but you will eventually __________ it.", options: ["be used to", "get used to", "used to"], answer: 1, why: "'Will eventually get used to' highlights a future dynamic adaptation process to an objective environment." },
+            { type: "MCQ", q: "We __________ live in a small apartment before we bought this house.", options: ["were used to", "used to", "got used to"], answer: 1, why: "This shows a clean past habit or condition followed by an explicit bare verb infinitive 'live'." },
+            { type: "MCQ", q: "The new teacher is finding it hard to __________ the noisy classroom.", options: ["use to", "be used to", "get used to"], description: "", answer: 2, why: "'To get used to' follows the infinitive marker 'hard to' and shows adjusting to a new environment." },
+            { type: "MCQ", q: "Are you __________ wearing a suit to work every day?", options: ["used to", "use to", "got used to"], answer: 0, why: "'Are you used to' creates an active question framework regarding continuous comfort status with an '-ing' verb." },
+            { type: "MCQ", q: "My grandmother __________ bake the most incredible pies on Sundays.", options: ["used to", "is used to", "get used to"], answer: 0, why: "Highlights a predictable, repetitive historical routine followed by the clean base verb 'bake'." },
+            { type: "MCQ", q: "I don't think I will ever __________ waking up at 4:00 AM.", options: ["used to", "get used to", "am used to"], answer: 1, why: "'Will ever get used to' establishes a prospective timeline of processing a shock environment into normalization." },
+            { type: "MCQ", q: "She __________ a lot of makeup, but now she prefers a natural look.", options: ["was used to wear", "used to wear", "got used to wearing"], answer: 1, why: "'Used to wear' specifies historical habit cleanly separated from current personal actions." },
+            { type: "MCQ", q: "They are from Alaska, so they __________ freezing temperatures.", options: ["used to", "are used to", "get used to"], answer: 1, why: "Shows an established ongoing psychological/physical familiarity with a target baseline condition noun phrase." },
+            { type: "MCQ", q: "I __________ have much money, but now I am quite comfortable.", options: ["didn't use to", "wasn't used to", "didn't used to"], answer: 0, why: "'Didn't use to' is the correct negative formatting showing an historical state that has reversed over time." },
+            { type: "MCQ", q: "The internet connection is so slow here! I'm not __________ waiting this long.", options: ["use to", "used to", "get used to"], answer: 1, why: "'Not used to' signals a lack of comfort with a current baseline environment or state." },
+            { type: "MCQ", q: "He packed his bags quickly because he __________ traveling frequently.", options: ["used to", "is used to", "got used to"], answer: 1, why: "'Is used to' explains why he currently has zero issue handling constant variable travel." },
+            { type: "MCQ", q: "After a few weeks in France, she __________ speaking French every day.", options: ["got used to", "used to", "uses to"], answer: 0, why: "'Got used to' matches an historical adaptive transition process that has crossed into completion." },
+            { type: "MCQ", q: "There __________ be a beautiful old cinema on this corner.", options: ["was used to", "used to", "got used to"], answer: 1, why: "'Used to' works with structural state existentials like 'There be' to capture lost components of previous eras." },
+            { type: "MCQ", q: "Are you __________ the new schedule yet, or is it still confusing?", options: ["used to", "use to", "getting used to"], answer: 0, why: "'Are you used to' directly assesses whether a student's present comfort level is fully solidified." },
+            
+            // 10 True/False
+            { type: "True / False", q: "I am <u>used to wake up</u> early because I do it every day.", options: ["True", "False"], answer: 1, why: "Incorrect structure. 'Be used to' demands an accompanying gerund formatting. It must read: 'used to waking up'." },
+            { type: "True / False", q: "We <u>didn't used to</u> have a television when I was a kid.", options: ["True", "False"], answer: 1, why: "Incorrect structure. The explicit negative word 'didn't' invalidates keeping the 'd' in 'used'." },
+            { type: "True / False", q: "Don't worry, you will soon <u>get used to the new rules</u>.", options: ["True", "False"], answer: 0, why: "Correct structure. Appropriately handles 'get used to' combined natively with a direct environmental noun target." },
+            { type: "True / False", q: "I <u>used to live</u> in Paris for two years before moving here.", options: ["True", "False"], answer: 0, why: "Correct structure. Perfectly sets up a terminated past status followed strictly by an infinitive root verb." },
+            { type: "True / False", q: "Are you <u>used to the noise</u> of the traffic yet?", options: ["True", "False"], answer: 0, why: "Correct structure. Accurately tests personal adjustment using 'be used to' ahead of a simple static noun." },
+            { type: "True / False", q: "She <u>is getting used to work</u> with her new team.", options: ["True", "False"], answer: 1, why: "Incorrect structure. The process tracker 'getting used to' mandates a trailing verb-ing. It must read: 'working'." },
+            { type: "True / False", q: "There <u>used to be</u> a massive tree in our backyard.", options: ["True", "False"], answer: 0, why: "Correct structure. Standard functional implementation of state transitions for past items that no longer exist." },
+            { type: "True / False", q: "It took my grandparents a long time to <u>get used to using</u> smartphones.", options: ["True", "False"], answer: 0, why: "Correct structure. Double use of '-ing' is correct here since the first is part of the 'get used to' rule and the second is the main verb." },
+            { type: "True / False", q: "I <u>didn't use to like</u> sushi, but now I eat it weekly.", options: ["True", "False"], answer: 0, why: "Correct structure. Cleanly preserves the correct spelling rules inside past historical negatives." },
+            { type: "True / False", q: "He <u>is used to hot weather</u> because he is from Spain.", options: ["True", "False"], answer: 0, why: "Correct structure. Maps active physiological comfort onto a physical noun phrase perfectly." },
+
+            // 10 Sentence Completion (Converted to MCQ for automated checking)
+            { type: "Sentence Completion", q: "When I started university, it took me a few weeks to ________________________ (study) for hours without a break.", options: ["get used to studying", "used to study", "am used to studying"], answer: 0, why: "Requires an adaptive operational change format after 'took me a few weeks to', matching a trailing gerund." },
+            { type: "Sentence Completion", q: "My brother ________________________ (have) long hair, but he cut it for a job interview.", options: ["is used to having", "used to have", "got used to having"], answer: 1, why: "Documents an absolute past baseline condition that is completely broken by today's events." },
+            { type: "Sentence Completion", q: "________________________ (you / play) video games when you were younger?", options: ["Did you used to play", "Did you use to play", "Are you used to playing"], answer: 1, why: "The question format drops the letter 'd' to form 'Did you use to play'." },
+            { type: "Sentence Completion", q: "I'm a chef, so I ________________________ (work) in a hot, stressful kitchen. It doesn't bother me.", options: ["used to work", "am used to working", "get used to working"], answer: 1, why: "Validates a current professional capability and familiarity state using 'be used to + -ing'." },
+            { type: "Sentence Completion", q: "The climate here is very humid. I don't think I will ever ________________________ it.", options: ["get used to", "used to", "am used to"], answer: 0, why: "Needs a base form processing change verb following the modal 'will ever', aiming at a single baseline pronoun." },
+            { type: "Sentence Completion", q: "She ________________________ (not / drink) coffee, but now she can't start her day without it.", options: ["wasn't used to drinking", "didn't use to drink", "didn't used to drink"], answer: 1, why: "Highlights a clean historic past behavior negative using proper 'use to' syntax rules." },
+            { type: "Sentence Completion", q: "We just got a new puppy. We are still ________________________ (wake up) in the middle of the night.", options: ["used to wake up", "getting used to waking up", "used to waking up"], answer: 1, why: "The structural inclusion of 'still' emphasizes a live, uncompleted life modification timeline." },
+            { type: "Sentence Completion", q: "My father ________________________ (drive) a manual car, but now he owns an automatic.", options: ["used to drive", "is used to driving", "gets used to drive"], answer: 0, why: "Pure historical baseline action description tracking an absolute departure across time frames." },
+            { type: "Sentence Completion", q: "Are they ________________________ (live) in a big city, or do they find it overwhelming?", options: ["used to living", "use to live", "get used to live"], answer: 0, why: "Tests current comfort levels by leveraging interrogative 'Are they' alongside target gerunds." },
+            { type: "Sentence Completion", q: "I ________________________ (not / eat) so much meat, but my new diet requires it.", options: ["didn't used to eat", "am not used to eating", "use to not eat"], answer: 1, why: "Points to an active ongoing unfamiliarity clash with a newly deployed nutritional routine." }
+        ];
+
+        // State Machine Management Variables
+        let currentSlide = 0;
+        let currentQuestion = 0;
+        let studentAnswers = Array(questions.length).fill(null);
+
+        // Core View Router
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            // Manage top global structural menu navigation link visibility
+            const navBtn = document.getElementById('home-nav-btn');
+            if (screenId === 'welcome-screen') {
+                navBtn.style.display = 'none';
+            } else {
+                navBtn.style.display = 'block';
+            }
+        }
+
+        // Slide Deck Controller Actions
+        function startLessons() {
+            currentSlide = 0;
+            renderSlide();
+            showScreen('lesson-screen');
+        }
+
+        function renderSlide() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx === currentSlide);
+            });
+            document.getElementById('slide-num').innerText = `Slide ${currentSlide + 1} of ${slides.length}`;
+            document.getElementById('prev-slide').disabled = currentSlide === 0;
+            document.getElementById('next-slide').innerText = currentSlide === slides.length - 1 ? "To Practice ✏️" : "Next";
+        }
+
+        function moveSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            if (currentSlide === slides.length - 1 && direction === 1) {
+                startPractice();
+                return;
+            }
+            currentSlide += direction;
+            renderSlide();
+        }
+
+        // Practice Engine Controller Actions
+        function startPractice() {
+            currentQuestion = 0;
+            buildProgressMap();
+            renderQuestion();
+            showScreen('quiz-screen');
+        }
+
+        function restartQuiz() {
+            studentAnswers = Array(questions.length).fill(null);
+            startPractice();
+        }
+
+        function buildProgressMap() {
+            const mapContainer = document.getElementById('prog-map');
+            mapContainer.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.id = `map-dot-${idx}`;
+                dot.className = 'map-dot';
+                dot.innerText = idx + 1;
+                dot.onclick = () => jumpToQuestion(idx);
+                mapContainer.appendChild(dot);
+            });
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestion = index;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const data = questions[currentQuestion];
+            
+            // Header information updates
+            document.getElementById('q-badge').innerText = data.type;
+            document.getElementById('q-counter').innerText = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('question-text').innerHTML = `${currentQuestion + 1}. ${data.q}`;
+            
+            // UI Button state adjustments
+            document.getElementById('prev-q').disabled = currentQuestion === 0;
+            document.getElementById('next-q').innerText = currentQuestion === questions.length - 1 ? "Finish 🏁" : "Next";
+
+            // Refresh choice layout structure
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.className = 'feedback-box'; // wipe design variants
+            feedbackPanel.style.display = 'none';
+
+            // Active tracking color state map management
+            document.querySelectorAll('.map-dot').forEach((dot, idx) => {
+                dot.classList.remove('current');
+                if (idx === currentQuestion) dot.classList.add('current');
+            });
+
+            // Rebuild option choices
+            data.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = 'option-item';
+                button.innerText = opt;
+                button.onclick = () => selectOption(idx);
+                
+                // If question was previously evaluated, preserve visual selections locked in
+                if (studentAnswers[currentQuestion] !== null) {
+                    button.disabled = true;
+                    if (idx === data.answer) {
+                        button.classList.add('correct');
+                    }
+                    if (idx === studentAnswers[currentQuestion] && idx !== data.answer) {
+                        button.classList.add('wrong');
+                    }
+                }
+                optionsBox.appendChild(button);
+            });
+
+            // Re-render old explanations if historical data targets exist
+            if (studentAnswers[currentQuestion] !== null) {
+                displayFeedback(studentAnswers[currentQuestion] === data.answer);
+            }
+        }
+
+        function selectOption(selectedIdx) {
+            // Lock option choice state mutation
+            if (studentAnswers[currentQuestion] !== null) return;
+
+            const data = questions[currentQuestion];
+            studentAnswers[currentQuestion] = selectedIdx;
+
+            const isCorrect = selectedIdx === data.answer;
+            
+            // Style update calculations instantly for feedback grid
+            const dot = document.getElementById(`map-dot-${currentQuestion}`);
+            if (isCorrect) {
+                dot.classList.add('answered-correct');
+            } else {
+                dot.classList.add('answered-wrong');
+            }
+
+            // Redraw question choices instantly with correct formatting colors
+            const buttons = document.querySelectorAll('#options-box .option-item');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === data.answer) btn.classList.add('correct');
+                if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong');
+            });
+
+            displayFeedback(isCorrect);
+        }
+
+        function displayFeedback(isCorrect) {
+            const data = questions[currentQuestion];
+            const panel = document.getElementById('feedback-panel');
+            const title = document.getElementById('feedback-title');
+            const desc = document.getElementById('feedback-desc');
+
+            panel.className = 'feedback-box ' + (isCorrect ? 'correct' : 'wrong');
+            title.innerHTML = isCorrect ? '✨ Correct!' : '❌ Incorrect';
+            desc.innerText = data.why;
+            panel.style.display = 'block';
+        }
+
+        function moveQuestion(direction) {
+            if (currentQuestion === questions.length - 1 && direction === 1) {
+                calculateFinalScore();
+                return;
+            }
+            currentQuestion += direction;
+            renderQuestion();
+        }
+
+        // Final Performance Aggregator
+        function calculateFinalScore() {
+            let correctCount = 0;
+            let answeredAll = true;
+
+            questions.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.answer) correctCount++;
+                if (studentAnswers[idx] === null) answeredAll = false;
+            });
+
+            // Calculate score summary
+            document.getElementById('score-val').innerHTML = `${correctCount}<span>/ ${questions.length}</span>`;
+            
+            // Set dynamic message based on final score
+            const comment = document.getElementById('score-comment');
+            const percentage = (correctCount / questions.length) * 100;
+            
+            if (!answeredAll) {
+                comment.innerText = "You skipped some questions! Head back via the map grid to attempt them all.";
+            } else if (percentage === 100) {
+                comment.innerText = "Perfect! Absolute Grammar Mastery reached! 🌟";
+            } else if (percentage >= 80) {
+                comment.innerText = "Awesome job! You have a highly solid grasp of these patterns.";
+            } else if (percentage >= 50) {
+                comment.innerText = "Good progress, but review the slide deck to solidify those tricky exceptions.";
+            } else {
+                comment.innerText = "Keep studying! Review the formulas in the lesson and give it another shot.";
+            }
+
+            showScreen('score-screen');
+        }
+    </script>
+
+</body>
+</html>
